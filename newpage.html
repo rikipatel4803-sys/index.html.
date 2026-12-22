@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 2027 ❤️ Your Diku</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;text-align:center;padding:24px 18px 110px;overflow-x:hidden;color:#fff1f4;font:500 1.05rem/1.7 Quicksand,sans-serif;background:radial-gradient(circle at 50% 100%,#a3154f,#3a0a35 50%,#14061f) fixed}
+main{max-width:440px;margin:auto}
+h1,h2,.sign{font-family:'Great Vibes',cursive;font-weight:400;color:#ffd98a;line-height:1.2}
+h1{font-size:3.6rem;text-shadow:0 0 24px #ff5c8a}h2{font-size:2.8rem;margin-bottom:14px}.sign{font-size:2.4rem}
+p{margin:14px 0}
+button,.btn{display:inline-block;font:700 1rem Quicksand,sans-serif;background:#ff4f7e;color:#fff;border:0;border-radius:50px;padding:12px 24px;margin:8px 4px;text-decoration:none;cursor:pointer}
+.card{width:100%;border-radius:18px;background:#ffffff18;border:1px solid #ff8fab66;padding:18px;margin:8px 0}
+.big{font-size:5rem;animation:beat 1.2s infinite}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#1d0826;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;margin:0;padding:10px 0;background:none;border-radius:0;font-size:.75rem}
+nav button.on{background:#ff4f7e}
+[hidden]{display:none!important}
+i{position:fixed;bottom:-40px;font-style:normal;pointer-events:none;animation:up 4s linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+@keyframes beat{50%{transform:scale(1.15)}}
+#qr{background:#fff;padding:16px;display:inline-block;border-radius:12px}
+</style>
+</head>
+<body>
+<main>
+<section id="home">
+  <div class="big">💌</div>
+  <h1>Happy New Year 2027</h1>
+  <p>Ek chhota sa surprise, sirf tumhare liye. Sound on karo 🎧</p>
+  <button id="start">Dil se kholo ❤️</button>
+  <p class="sign">Your Diku</p>
+</section>
+<section id="wish" hidden>
+  <h2>Meri wish</h2>
+  <p class="card" id="type"></p>
+  <button onclick="burst()">Pyaar barsao 🌹</button>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=ishq+wala+love+official+song">Ishq Wala Love suno 🎵</a>
+</section>
+<section id="why" hidden>
+  <h2>Tum khaas kyun ho</h2>
+  <p>Har dil pe tap karo</p>
+  <button class="card">💗 1</button><button class="card">💗 2</button><button class="card">💗 3</button><button class="card">💗 4</button><button class="card">💗 5</button>
+</section>
+<section id="promise" hidden>
+  <h2>2027 ke vaade</h2>
+  <p class="card">🤝 Ladai ke baad bhi saath nahi chhodungi/chhodunga</p>
+  <p class="card">🍫 Mood kharab ho to chocolate pakki</p>
+  <p class="card">👂 Tumhari har baat dhyan se sunna</p>
+  <p class="card">📸 Bahut saari nayi yaadein banana</p>
+  <p class="card">❤️ Har din thoda aur pyaar</p>
+</section>
+<section id="game" hidden>
+  <h2>Sach batao</h2>
+  <p id="q">Kya 2027 bhi mere saath bitaoge? 🥺</p>
+  <button id="yes">Haan 😍</button>
+  <button id="no">Nahi 🙄</button>
+</section>
+<section id="share" hidden>
+  <h2>QR code</h2>
+  <p>Ise scan karte hi yahi page khulega</p>
+  <div id="qr"></div>
+  <p>Screenshot le kar bhej do 💕</p>
+</section>
+</main>
+<nav hidden></nav>
+<audio id="song" src="song.mp3" loop></audio>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=s=>document.querySelector(s), nav=$('nav');
+function burst(){
+  for(let n=0;n<24;n++){
+    const e=document.createElement('i');
+    e.textContent=['❤️','💖','✨','🌹','🎆'][n%5];
+    e.style.left=Math.random()*92+'vw';
+    e.style.fontSize=16+Math.random()*22+'px';
+    e.style.animationDelay=Math.random()*1.5+'s';
+    e.onanimationend=()=>e.remove();
+    document.body.appendChild(e);
+  }
+}
+const tabs=[['wish','💌 Wish'],['why','💗 Khaas'],['promise','🤝 Vaade'],['game','🎮 Game']];
+const online=location.protocol.startsWith('http');
+if(online)tabs.push(['share','📱 QR']);
+function show(id){
+  document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);
+  [...nav.children].forEach(b=>b.className=b.dataset.id===id?'on':'');
+  scrollTo(0,0);burst();
+}
+tabs.forEach(([id,label])=>{
+  const b=document.createElement('button');
+  b.textContent=label;b.dataset.id=id;b.onclick=()=>show(id);nav.appendChild(b);
+});
+/* song.mp3 na ho to ek original music-box dhun bajti hai */
+function tune(){
+  const c=new(window.AudioContext||window.webkitAudioContext)();
+  const notes=[523,659,784,659,587,698,880,698];let k=0;
+  setInterval(()=>{
+    const o=c.createOscillator(),g=c.createGain(),t=c.currentTime;
+    o.frequency.value=notes[k++%notes.length];
+    g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+1);
+    o.connect(g).connect(c.destination);o.start(t);o.stop(t+1);
+  },450);
+}
+$('#start').onclick=()=>{
+  $('#song').play().catch(tune);
+  nav.hidden=false;show('wish');
+  const text=[...'Mere pyaare, naya saal aa raha hai aur meri sabse pehli wish tum ho. Tumhari muskaan kabhi kam na ho, har sapna poora ho, aur har khushi mein main tumhare saath rahun. I love you 💖 — Your Diku'];
+  let n=0;const t=setInterval(()=>{$('#type').textContent+=text[n++];if(n>=text.length)clearInterval(t)},45);
+};
+const why=['Tumhari ek smile se mera din ban jata hai 😊','Tum bina bole meri baat samajh lete ho','Tumhare saath boring din bhi mazedaar lagta hai','Tumhara gussa bhi cute lagta hai 😤❤️','Kyunki tum, tum ho. Bas itna kaafi hai 🥰'];
+document.querySelectorAll('#why button').forEach((b,n)=>b.onclick=()=>{b.textContent=why[n];burst()});
+let size=1;
+$('#no').onclick=()=>{
+  size+=.25;$('#yes').style.fontSize=size+'rem';
+  $('#no').style.transform=`translate(${Math.random()*160-80}px,${Math.random()*120}px)`;
+  $('#q').textContent='Arre, galat button! Phir se socho 😜';
+};
+$('#yes').onclick=()=>{$('#q').textContent='Yayyy! Ab pakka, 2027 hamara 🥳💖';$('#no').hidden=true;burst()};
+if(online&&window.QRCode)new QRCode($('#qr'),{text:location.href.split('#')[0],width:220,height:220});
+</script>
+</body>
+</html>
