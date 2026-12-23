@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>[hidden]{display:none!important}</style>
+<title>Diku ka New Year surprise</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;700&display=swap');
+:root{color-scheme:dark;--bg:#22081f;--card:#3a1033;--fg:#fff1f6;--mute:#eab4cf;--pink:#ff5c93;--gold:#ffd27a;--ink:#4a1236;--paper:#fff3ea}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Quicksand,system-ui,sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+main{max-width:480px;margin:0 auto;padding-inline:16px;padding-bottom:90px}
+h1,h2,.script{font-family:'Dancing Script',cursive;text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:3rem;color:var(--gold)}h2{font-size:2.1rem;color:var(--pink);margin-bottom:8px}
+section{margin-top:44px;text-align:center}
+.card{background:var(--card);border-radius:24px;padding:20px 16px}
+.sub{color:var(--mute);margin:4px 0 14px}
+button{font:700 1rem Quicksand,system-ui,sans-serif;border:0;border-radius:99px;padding:13px 22px;background:var(--pink);color:#2a0620;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ghost{background:transparent;color:var(--fg);border:2px solid var(--pink)}
+#lock{position:fixed;inset:0;z-index:30;background:radial-gradient(circle at 50% 40%,#5a1648,#22081f 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px}
+#gift{background:none;padding:0;font-size:7rem;animation:beat 1.1s infinite}
+@keyframes beat{15%{transform:scale(1.14)}30%{transform:scale(1)}}
+#mute{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:45;width:52px;height:52px;padding:0;font-size:1.4rem}
+.duo{display:flex;justify-content:center;align-items:flex-end;margin:24px 0 6px}
+.duo svg{width:120px;height:120px;animation:sway 3s ease-in-out infinite alternate}
+.duo svg+svg{animation-delay:-1.5s}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg) translateY(-6px)}}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-variant-numeric:tabular-nums}
+.clock div{background:var(--card);border-radius:16px;padding:10px 0;font-size:.75rem;color:var(--mute)}
+.clock b{display:block;font-size:1.6rem;color:var(--fg)}
+#env{font-size:6rem;background:none;padding:0}
+#letter{background:var(--paper);color:var(--ink);border-radius:8px;padding:22px 18px;text-align:left;font:600 1.3rem/1.6 'Dancing Script',cursive;white-space:pre-wrap;min-height:120px;transform:rotate(-1.2deg)}
+.scratch{position:relative;height:170px;border-radius:20px;overflow:hidden;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:16px;font:700 1.8rem/1.35 'Dancing Script',cursive}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#ask{position:relative;height:190px}
+#ask button{position:absolute;top:20px;transition:all .25s}
+#yes{left:14%}#no{left:60%}
+#arena{position:relative;height:320px;border-radius:20px;background:#180516;overflow:hidden;touch-action:manipulation}
+.drop{position:absolute;background:none;padding:6px;font-size:2rem;top:-50px}
+#start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grid button{aspect-ratio:1;border-radius:16px;padding:0;font-size:2rem;background:#5a1a4d;color:var(--fg)}
+.grid button.open{background:var(--paper)}
+#meter{height:22px;border-radius:99px;background:#180516;overflow:hidden;margin:14px 0}
+#fill{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold))}
+#hold{user-select:none;-webkit-user-select:none;touch-action:none}
+.months{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.months div{flex:0 0 72%;scroll-snap-align:center;background:var(--card);border-radius:20px;padding:22px 14px}
+.months b{display:block;color:var(--gold);font:700 1.7rem 'Dancing Script',cursive}
+.coupons{display:grid;gap:10px}
+.coupons button{border-radius:16px;background:var(--card);color:var(--fg);border:2px dashed var(--pink);padding:18px}
+.msg{min-height:1.6em;color:var(--gold);font-weight:700;margin:12px 0 0}
+.float{position:fixed;z-index:41;pointer-events:none;font-size:1.8rem;animation:up 2.2s ease-out forwards}
+@keyframes up{to{transform:translateY(-70vh) rotate(25deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.float{display:none}}
+</style>
+</head>
+<body>
+
+<canvas id="fx"></canvas>
+<div id="lock">
+  <p class="script" style="font-size:2rem">Psst... Cutiepatooti 🙈</p>
+  <button id="gift" aria-label="Surprise kholo">🎁</button>
+  <p id="lockmsg">Ye sirf tumhare liye hai. Gift ko 3 baar tap karo 💕<br><small>(volume on kar lena 🎶)</small></p>
+</div>
+<button id="mute" aria-label="Music on ya off">🎵</button>
+
+<main>
+<section>
+  <div class="duo" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><circle cx="24" cy="28" r="15" fill="#c98a62"/><circle cx="76" cy="28" r="15" fill="#c98a62"/><circle cx="50" cy="55" r="37" fill="#e3a77c"/><ellipse cx="50" cy="68" rx="18" ry="14" fill="#ffe3cc"/><circle cx="36" cy="50" r="4" fill="#3a1520"/><circle cx="64" cy="50" r="4" fill="#3a1520"/><ellipse cx="50" cy="62" rx="6" ry="4" fill="#3a1520"/><path d="M42 72q8 8 16 0" stroke="#3a1520" stroke-width="3" fill="none"/><path d="M63 16l13 8 13-8v18l-13-7-13 7z" fill="#ff5c93"/></svg>
+    <svg viewBox="0 0 100 100"><path d="M16 45L18 8l27 20zM84 45L82 8 55 28z" fill="#fff"/><circle cx="50" cy="57" r="36" fill="#fff"/><path d="M31 52q6-7 12 0M57 52q6-7 12 0" stroke="#3a1520" stroke-width="3.5" fill="none"/><circle cx="29" cy="66" r="7" fill="#ffadc6"/><circle cx="71" cy="66" r="7" fill="#ffadc6"/><path d="M50 76c-14-9-7-18 0-11 7-7 14 2 0 11z" fill="#ff5c93"/></svg>
+  </div>
+  <h1>Happy New Year, meri jaan</h1>
+  <p class="sub">2027 ka pehla pyaar bhi tum, aakhri bhi tum ✨<br>with all my love, <b>your Diku</b></p>
+  <div class="clock" id="clock"></div>
+  <p class="msg" id="cmsg"></p>
+</section>
+
+<section>
+  <h2>Ek chitthi aayi hai</h2>
+  <button id="env" aria-label="Chitthi kholo">💌</button>
+  <div id="letter" hidden></div>
+</section>
+
+<section>
+  <h2>Ragdo, kuch chhupa hai 🤭</h2>
+  <p class="sub">Ungli se scratch karo</p>
+  <div class="scratch"><span>I kiss 😘 you more, baby.....<br>hisaab baad mein dena</span><canvas id="sc"></canvas></div>
+</section>
+
+<section class="card">
+  <h2>Sach sach batao</h2>
+  <p>Kya tum 2027 mein bhi sirf mere rahoge? 🥺</p>
+  <div id="ask"><button id="yes">Haan 💖</button><button id="no" class="ghost">Nahi</button></div>
+  <p class="msg" id="askmsg"></p>
+</section>
+
+<section>
+  <h2>Mera dil pakdo 💘</h2>
+  <p class="sub">20 second mein 12 dil pakdo, inaam milega</p>
+  <div id="arena"><button id="start">Game shuru karo</button></div>
+  <p class="msg" id="gmsg" aria-live="polite"></p>
+</section>
+
+<section>
+  <h2>Jodi milao 🧸</h2>
+  <p class="sub">Har jodi ke peeche ek pyaari baat hai</p>
+  <div class="grid" id="grid"></div>
+  <p class="msg" id="mmsg" aria-live="polite"></p>
+</section>
+
+<section class="card">
+  <h2>Love meter</h2>
+  <p class="sub">Button daba ke rakho, pata chale kitna pyaar hai</p>
+  <div id="meter"><div id="fill"></div></div>
+  <button id="hold">Dabaye rakho 💓</button>
+  <p class="msg" id="lmsg"></p>
+</section>
+
+<section>
+  <h2>Miss you jar 🫙</h2>
+  <p class="sub">Jab bhi meri yaad aaye, ek parchi nikalo</p>
+  <button id="jar">Parchi nikalo</button>
+  <p class="msg script" id="note" style="font-size:1.7rem" aria-live="polite"></p>
+</section>
+
+<section>
+  <h2>2027 ke 12 waade</h2>
+  <p class="sub">Swipe karte jao ➡️</p>
+  <div class="months" id="months"></div>
+</section>
+
+<section>
+  <h2>Tumhare love coupons 🎟️</h2>
+  <p class="sub">Tap karke use karo (screenshot bhejna zaroori hai)</p>
+  <div class="coupons" id="coupons"></div>
+</section>
+
+<section class="card">
+  <h2>Aakhri surprise</h2>
+  <button id="final">Mujhe mat dabana 😏</button>
+  <div id="end" hidden>
+    <p class="script" style="font-size:2.3rem;color:var(--gold)">I love you my cutiepatooti...<br>I miss you betu....</p>
+    <p>Saal badlega, calendar badlega, par meri favourite notification hamesha tum hi rahoge. 💕</p>
+    <p class="script" style="font-size:1.8rem">Sirf tumhari,<br>your Diku 😘</p>
+    <button id="kiss">Kiss bhejo 💋</button>
+    <button id="reply" class="ghost" style="margin-top:10px">Diku ke liye reply copy karo</button>
+    <p class="msg" id="rmsg"></p>
+  </div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id), pick=a=>a[Math.random()*a.length|0];
+
+/* music: chhoti si original dhun */
+let ac, timer, step=0, on=false;
+const tune=[523,659,784,659,880,784,659,0,587,698,880,698,784,698,587,0];
+function tone(f,d,v){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+function music(want){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();on=want;clearInterval(timer);if(on)timer=setInterval(()=>{const f=tune[step%16];if(f)tone(f,.9,.12);if(step%4==0)tone(step%16<8?262:294,1.6,.08);step++},360)}catch(e){}$('mute').textContent=on?'🎵':'🔇'}
+$('mute').onclick=()=>music(!on);
+
+/* floating stickers */
+function burst(list,n=14){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='float';s.textContent=pick(list);s.style.left=Math.random()*90+'vw';s.style.top=60+Math.random()*35+'vh';s.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3000)}}
+
+/* fireworks */
+const fx=$('fx'),x=fx.getContext('2d');let parts=[],run=false;
+function boom(times=5){fx.width=innerWidth;fx.height=innerHeight;for(let k=0;k<times;k++)setTimeout(()=>{const cx=Math.random()*fx.width,cy=Math.random()*fx.height*.5,c=pick(['#ff5c93','#ffd27a','#8ee8ff','#fff']);for(let i=0;i<44;i++){const a=i/44*6.283,s=1+Math.random()*3;parts.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:60,c})}if(!run){run=true;draw()}},k*350)}
+function draw(){x.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.l-->0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;x.globalAlpha=p.l/60;x.fillStyle=p.c;x.fillRect(p.x,p.y,3,3)}if(parts.length)requestAnimationFrame(draw);else{run=false;x.clearRect(0,0,fx.width,fx.height)}}
+
+/* lock */
+let taps=0;
+$('gift').onclick=()=>{taps++;if(taps==1){music(true);$('lockmsg').textContent='Arre wah, ek baar aur 😚'}else if(taps==2){$('lockmsg').textContent='Bas ek aur, betu 🥰'}else{$('lock').remove();boom();burst(['💖','💕','😘','🌸'],20);size()}};
+
+/* countdown */
+const ny=new Date(2027,0,1).getTime();
+function tick(){let s=Math.max(0,Math.floor((ny-Date.now())/1000));$('clock').innerHTML=[[s/86400|0,'din'],[s/3600%24|0,'ghante'],[s/60%60|0,'minute'],[s%60,'second']].map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('');$('cmsg').textContent=s?'Phir ek aur saal, tumhare saath 🥂':'🎆 Happy New Year, betu! Pehli wish meri! 🎆'}
+tick();setInterval(tick,1000);
+
+/* letter */
+const letter="Mere cutiepatooti,\n\nSuno... ek complaint hai. Tum meri neend, mera dhyaan aur mera dil, teeno bina permission le gaye ho. 😤\n\nSaza ye hai ki poore 2027 mujhe jhelna padega.\n\nI miss you betu.... itna ki phone bhi bolta hai 'phir se uski photo?'\n\nI love you, thoda nahi, bahut saara. 💗\n\n— your Diku";
+$('env').onclick=()=>{$('env').hidden=true;const el=$('letter');el.hidden=false;const ch=[...letter];let i=0;const t=setInterval(()=>{el.textContent+=ch[i++];if(i>=ch.length)clearInterval(t)},35)};
+
+/* scratch */
+const sc=$('sc'),s2=sc.getContext('2d');let down=false,strokes=0;
+function size(){if(strokes)return;sc.width=sc.offsetWidth;sc.height=sc.offsetHeight;s2.fillStyle='#d94f86';s2.fillRect(0,0,sc.width,sc.height);s2.fillStyle='#fff';s2.font='700 20px sans-serif';s2.textAlign='center';s2.fillText('✨ yahan scratch karo ✨',sc.width/2,sc.height/2)}
+function rub(e){if(!down)return;const r=sc.getBoundingClientRect();s2.globalCompositeOperation='destination-out';s2.beginPath();s2.arc(e.clientX-r.left,e.clientY-r.top,24,0,7);s2.fill();if(++strokes==45){sc.style.display='none';burst(['😘','💋'])}}
+sc.onpointerdown=e=>{down=true;sc.setPointerCapture(e.pointerId);rub(e)};sc.onpointermove=rub;sc.onpointerup=()=>down=false;size();
+
+/* yes / no */
+let dodges=0;
+function dodge(){const n=$('no');n.style.left=Math.random()*65+'%';n.style.top=Math.random()*130+'px';$('askmsg').textContent=['Arre pakdo pehle 😜','Galat button, baby','Ye option kaam nahi karta','Diku rooth jayegi 🥺','Haan wala dabao na'][dodges++%5];$('yes').style.transform=`scale(${1+Math.min(dodges,5)*.08})`}
+$('no').onpointerenter=dodge;$('no').onclick=dodge;
+$('yes').onclick=()=>{$('askmsg').textContent='Pata tha! Ab wapsi ka koi option nahi 💍';$('no').hidden=true;boom(3);burst(['💖','🥰'])};
+
+/* catch hearts */
+$('start').onclick=()=>{const a=$('arena');let score=0,left=20;$('start').hidden=true;$('gmsg').textContent='Score 0 · 20s';
+const show=()=>$('gmsg').textContent=`Score ${score} · ${left}s`;
+const spawn=setInterval(()=>{const h=document.createElement('button');h.className='drop';h.textContent=pick(['💖','💘','💗','💝']);h.setAttribute('aria-label','dil');h.style.left=Math.random()*82+'%';a.appendChild(h);let y=-50;const f=setInterval(()=>{y+=4;h.style.top=y+'px';if(y>320||!h.isConnected){clearInterval(f);h.remove()}},30);h.onpointerdown=()=>{score++;h.remove();show()}},550);
+const c=setInterval(()=>{left--;show();if(!left){clearInterval(c);clearInterval(spawn);a.querySelectorAll('.drop').forEach(d=>d.remove());$('start').hidden=false;$('start').textContent='Phir se khelo';if(score>=12){$('gmsg').textContent=`${score} dil! Inaam: ek tight wali hug + 10 kisses 😘`;boom(3)}else $('gmsg').textContent=`${score} dil... itne se Diku nahi maanegi, phir khelo 😏`}},1000)};
+
+/* memory match */
+const love={'🧸':'Tum mere personal teddy ho','🐼':'Cute ho, par mere jitne nahi 😌','🍫':'Chocolate se zyada meethe ho','🌹':'Ye rose tumhare liye, betu','🐣':'Mera chhota sa cutiepatooti','🌙':'Raat ko sabse zyada yaad aate ho','💍':'Hint samajh rahe ho na? 👀','☕':'Ek chai date pakki'};
+let first=null,busy=false,found=0;
+Object.keys(love).flatMap(k=>[k,k]).map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).forEach(([,v])=>{const b=document.createElement('button');b.textContent='💗';b.setAttribute('aria-label','card');b.onclick=()=>{if(busy||b.classList.contains('open'))return;b.textContent=v;b.classList.add('open');if(!first){first=b;return}if(first.textContent===v){first=null;$('mmsg').textContent=love[v];if(++found==8){$('mmsg').textContent='Perfect jodi, bilkul hum dono jaisi 💑';boom(3)}}else{busy=true;const p=first;first=null;setTimeout(()=>{[p,b].forEach(c=>{c.textContent='💗';c.classList.remove('open')});busy=false},800)}};$('grid').appendChild(b)});
+
+/* love meter */
+let lv=0,ht;
+const stop=()=>clearInterval(ht);
+function hold(){stop();if(lv>=100)lv=0;ht=setInterval(()=>{lv+=2;$('fill').style.width=Math.min(lv,100)+'%';$('lmsg').textContent=lv<100?lv+'%':'Meter toot gaya! Pyaar ∞ hai 💥';if(lv>=100){stop();burst(['💞','💓'])}},60)}
+const hb=$('hold');hb.onpointerdown=hold;hb.onpointerup=hb.onpointerleave=hb.onpointercancel=stop;hb.onkeydown=e=>{if(e.key==='Enter'&&!e.repeat)hold()};hb.onkeyup=stop;hb.oncontextmenu=e=>e.preventDefault();
+
+/* jar */
+const notes=['I miss you betu.... abhi, isi second','I kiss 😘 you more baby.....','Tumhari smile meri favourite jagah hai','Khana khaya? Nahi to pehle khao, phir pyaar','Gussa ho? Lo ek virtual jhappi 🤗','Tum door ho par dil ke bilkul paas','I love you my cutiepatooti...','Aaj bhi tum par hi crush hai mera 🙈'];
+let ni=0;$('jar').onclick=()=>{$('note').textContent=notes[ni++%notes.length];burst(['💌'],3)};
+
+/* months */
+const w=['Roz ek good morning','Valentine pe sirf hum','Holi ka pehla rang tumhe','Ek lambi drive','Aam aadha aadha (bada wala mera)','Ek nayi jagah saath','Baarish mein chai','Jhagda hua to pehle manaungi','Purani photos pe hasenge','Ek surprise date','Diye aur dher saari selfies','Saal ke end pe phir tum hi'];
+$('months').innerHTML=['January','February','March','April','May','June','July','August','September','October','November','December'].map((m,i)=>`<div><b>${m}</b>${w[i]} 💕</div>`).join('');
+
+/* coupons */
+['1 tight hug 🤗','Unlimited kisses 😘','Ek gussa maaf 😇','Tumhari pasand ki date 🍕','Raat bhar baatein 🌙'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{b.textContent=t+' · used, Diku ko batao!';b.disabled=true;burst(['🎉','💝'],8)};$('coupons').appendChild(b)});
+
+/* finale */
+$('final').onclick=()=>{$('final').hidden=true;$('end').hidden=false;music(true);boom(9);burst(['💖','😘','🌹','✨'],30)};
+$('kiss').onclick=()=>burst(['😘','💋','💕'],22);
+$('reply').onclick=()=>{const t='I love you too my Diku 💖 Happy New Year 2027! 😘';const fail=()=>$('rmsg').textContent='Ye likh ke bhejo: '+t;try{navigator.clipboard.writeText(t).then(()=>$('rmsg').textContent='Copy ho gaya, ab Diku ko bhejo 🥰',fail)}catch(e){fail()}};
+</script>
+</body>
+</html>
